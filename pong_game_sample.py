@@ -1,5 +1,5 @@
 import pyxel
-import time
+import random
 
 # 画面サイズ
 W = 160
@@ -17,13 +17,15 @@ ball_x = 80
 ball_y = 60
 vx = 1
 vy = 1
-
+iro=8
+colors=[8,9,10,11,3,5,12,2]
+x=0
 count=0
 # zikan=0
 # game=False
 
 def update():
-    global pad_x, ball_x, ball_y, vx, vy ,pad_w,zikan,game,count
+    global pad_x, ball_x, ball_y, vx, vy ,pad_w,count,iro,x#,zikan,game
 
     # --- パドルの操作 ---
     if pyxel.btn(pyxel.KEY_LEFT):
@@ -40,6 +42,11 @@ def update():
         vx = -vx
     if ball_y < 0:
         vy = -vy
+    iro=colors[x]
+    if x>=7:
+        x=0
+    else:
+        x+=1
 
     # --- パドルとの当たり判定 ---    
     if ((pad_x <= ball_x and ball_x <= pad_x + pad_w) and
@@ -56,18 +63,18 @@ def update():
         ball_y = 60
         vx = 1
         vy = 1
-        zikan=0
-        game=True
+        # zikan=0
+        # game=True
 
 def draw():
     pyxel.cls(0)
-    global zikan, count
+    global count#,zikan
 
     # パドル
     pyxel.rect(pad_x, pad_y, pad_w, pad_h, 7)
 
     # ボール
-    pyxel.rect(ball_x, ball_y, 3, 3, 10)
+    pyxel.rect(ball_x, ball_y, 3, 3, iro)
 
     #スコア
     # start=time.perf_counter()
