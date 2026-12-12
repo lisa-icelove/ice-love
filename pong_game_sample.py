@@ -21,8 +21,6 @@ iro=8
 colors=[8,9,10,11,3,5,12,2]
 x=0
 count=0
-# zikan=0
-# game=False
 
 def update():
     global pad_x, ball_x, ball_y, vx, vy ,pad_w,count,iro,x#,zikan,game
@@ -76,14 +74,6 @@ def draw():
     # ボール
     pyxel.rect(ball_x, ball_y, 3, 3, iro)
 
-    #スコア
-    # start=time.perf_counter()
-
-    # while True:
-    #     zikan=int(time.perf_counter()-start)
-    #     pyxel.text(5,5,str(zikan),7)
-    #     if game==True:
-    #         break
     pyxel.text(5,5,"Score:"+str(count),7)
 
     # #デバック
