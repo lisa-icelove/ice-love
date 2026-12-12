@@ -1,1 +1,1 @@
-aiueokakikukeko
+git config --list | grep user.
