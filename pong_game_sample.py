@@ -93,10 +93,10 @@ def update():
 
     # --- 時間測定 ---
     end=time.perf_counter()
-    score=int(end-start/5)
-    if end-start>=3:
+    score=int(end-score_start/5)
+    if end-item_start>=3:
         zikan+=1
-        start=time.perf_counter()
+        item_start=time.perf_counter()
 
 
 def draw():
@@ -121,7 +121,7 @@ def draw():
     # #デバック
     # pyxel.text(5,5,str(kekka),6)
     # pyxel.text(5,10,str(ball),6)
-    pyxel.text(5,100,str(end-start),6)
+    pyxel.text(5,100,str(end-score_start),6)
 
 
 
